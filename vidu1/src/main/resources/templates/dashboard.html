@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container">
+    <div class="panel">
+        <h1>Admin Dashboard</h1>
+        <p>Xin chào <strong sec:authentication="name">admin</strong></p>
+        <div th:if="${currentUser != null}">
+            <p>Họ tên: <strong th:text="${currentUser.fullName}"></strong></p>
+            <p>Email: <strong th:text="${currentUser.email}"></strong></p>
+            <p>Vai trò: <strong th:text="${currentUser.roleName}"></strong></p>
+        </div>
+    </div>
+</main>
+</body>
+</html>

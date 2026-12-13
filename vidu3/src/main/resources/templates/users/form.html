@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title th:text="${isEdit ? 'Cập nhật User' : 'Thêm mới User'}">User Form</title>
+</head>
+<body>
+<main layout:fragment="content" class="narrow">
+    <div class="panel">
+        <h1 th:text="${isEdit ? 'Cập nhật Người dùng' : 'Thêm mới Người dùng'}">Form User</h1>
+
+        <div class="alert error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+        <form th:action="${isEdit} ? @{/users/{id}(id=${userDto.id})} : @{/users}"
+              th:object="${userDto}"
+              method="post"
+              enctype="multipart/form-data"
+              class="form-grid">
+
+            <label>Username</label>
+            <div>
+                <input type="text" th:field="*{username}" required>
+                <div class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+            </div>
+
+            <label>Email</label>
+            <div>
+                <input type="email" th:field="*{email}" required>
+                <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+
+            <label>Họ và tên</label>
+            <div>
+                <input type="text" th:field="*{fullName}" required>
+                <div class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+            </div>
+
+            <label th:text="${isEdit ? 'Mật khẩu mới (bỏ trống nếu giữ nguyên)' : 'Mật khẩu'}">Mật khẩu</label>
+            <div>
+                <input type="password" th:field="*{password}" th:required="${!isEdit}">
+            </div>
+
+            <label>Vai trò</label>
+            <div>
+                <select th:field="*{roleId}" required>
+                    <option value="">-- Chọn vai trò --</option>
+                    <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.name}"></option>
+                </select>
+                <div class="field-error" th:if="${#fields.hasErrors('roleId')}" th:errors="*{roleId}"></div>
+            </div>
+
+            <label>Ảnh đại diện (Cloudinary)</label>
+            <div>
+                <input type="hidden" th:field="*{images}">
+                <input type="file" name="avatarFile" accept="image/*">
+                <div th:if="${!#strings.isEmpty(userDto.images)}" style="margin-top:8px;">
+                    <img th:src="${userDto.images}" class="thumb" alt="Current Avatar">
+                </div>
+            </div>
+
+            <label>Kích hoạt</label>
+            <div>
+                <input type="checkbox" th:field="*{enabled}" style="width:auto;"> Tài khoản hoạt động
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <button class="btn primary" type="submit">Lưu lại</button>
+                <a class="btn secondary" th:href="@{/users}">Hủy</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

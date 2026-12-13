@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Trang chủ</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="cards" style="margin-bottom: 24px;">
+        <div class="card">
+            <b>Tổng số User</b>
+            <strong th:text="${totalUsers}">0</strong>
+        </div>
+        <div class="card">
+            <b>Tổng số Product</b>
+            <strong th:text="${totalProducts}">0</strong>
+        </div>
+        <div class="card" sec:authorize="isAuthenticated()">
+            <b>Product của bạn</b>
+            <strong th:text="${myProductCount}">0</strong>
+        </div>
+        <div class="card" sec:authorize="isAuthenticated()">
+            <b>Session User</b>
+            <strong style="font-size: 18px; margin-top: 14px;"
+                    th:text="${session.CURRENT_USER != null ? session.CURRENT_USER.username : #authentication.principal.username}">user</strong>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h1>Chào mừng đến với UTEShop</h1>
+        <p sec:authorize="isAuthenticated()">
+            Bạn đang đăng nhập với tài khoản:
+            <strong th:text="${session.CURRENT_USER != null ? session.CURRENT_USER.fullName : #authentication.principal.fullName}"></strong>
+            (<span th:text="${session.CURRENT_USER != null ? session.CURRENT_USER.email : #authentication.principal.email}"></span>).
+        </p>
+        <p sec:authorize="isAnonymous()">
+            Vui lòng <a th:href="@{/login}">đăng nhập</a> hoặc <a th:href="@{/register}">đăng ký tài khoản mới</a> (xác thực OTP qua email) để quản lý sản phẩm.
+        </p>
+        <div style="margin-top: 16px; display: flex; gap: 10px;">
+            <a sec:authorize="isAuthenticated()" class="btn primary" th:href="@{/products}">Quản lý Sản phẩm</a>
+            <a sec:authorize="hasRole('ADMIN')" class="btn secondary" th:href="@{/users}">Quản lý Người dùng</a>
+            <a sec:authorize="hasRole('ADMIN')" class="btn secondary" th:href="@{/dashboard}">Xem Dashboard</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Vidu 2 (H2 - Port 8081)",
+            "request": "launch",
+            "mainClass": "vn.iotstar.Springboot19Application",
+            "projectName": "springboot1-9",
+            "args": "--spring.profiles.active=h2"
+        },
+        {
+            "type": "java",
+            "name": "Run Vidu 2 (SQL Server - Port 8081)",
+            "request": "launch",
+            "mainClass": "vn.iotstar.Springboot19Application",
+            "projectName": "springboot1-9"
+        }
+    ]
+}

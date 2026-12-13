@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Trang chủ')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container">
+    <div class="panel">
+        <h1>Home</h1>
+        <p sec:authorize="isAuthenticated()">
+            Xin chào <strong sec:authentication="name">user</strong>!
+            <span th:if="${currentUser != null}">
+                (<span th:text="${currentUser.fullName}">Full Name</span> - Role: <span th:text="${currentUser.roleName}">ROLE</span>)
+            </span>
+        </p>
+        <p sec:authorize="isAnonymous()">
+            Bạn chưa đăng nhập. <a class="btn primary small" th:href="@{/login}">Đăng nhập ngay</a>
+        </p>
+    </div>
+</main>
+</body>
+</html>

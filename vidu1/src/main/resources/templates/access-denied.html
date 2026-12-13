@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Không có quyền truy cập')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container">
+    <div class="panel">
+        <div class="alert error">Bạn không có quyền truy cập trang này (403 Access Denied).</div>
+        <a class="btn primary" th:href="@{/}">Quay lại trang chủ</a>
+    </div>
+</main>
+</body>
+</html>

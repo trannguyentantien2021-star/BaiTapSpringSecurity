@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng ký - UTEShop</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-page">
+<div class="auth-card">
+    <h1>UTEShop</h1>
+    <h2>Đăng ký tài khoản</h2>
+
+    <div class="alert error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/register}" th:object="${registerDto}" method="post">
+        <label>Username</label>
+        <input type="text" th:field="*{username}" placeholder="Ví dụ: user02" required>
+        <div class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}" placeholder="email@gmail.com" required>
+        <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+        <label>Họ và tên</label>
+        <input type="text" th:field="*{fullName}" placeholder="Nguyễn Văn A" required>
+        <div class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+
+        <label>Mật khẩu</label>
+        <input type="password" th:field="*{password}" required>
+        <div class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+
+        <label>Xác nhận mật khẩu</label>
+        <input type="password" th:field="*{confirmPassword}" required>
+        <div class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+
+        <button class="btn primary full mt" type="submit">Đăng ký &amp; Gửi OTP</button>
+    </form>
+
+    <p style="margin-top: 14px;">
+        Đã có tài khoản? <a th:href="@{/login}">Đăng nhập</a>
+    </p>
+</div>
+</body>
+</html>

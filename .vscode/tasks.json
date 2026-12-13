@@ -1,0 +1,37 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Vidu 3 (H2 - Port 8088)",
+            "type": "shell",
+            "command": ".\\mvnw.cmd",
+            "args": ["spring-boot:run", "-Dspring-boot.run.profiles=h2"],
+            "options": { "cwd": "${workspaceFolder}/vidu3" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Vidu 2 (H2 - Port 8081)",
+            "type": "shell",
+            "command": ".\\mvnw.cmd",
+            "args": ["spring-boot:run", "-Dspring-boot.run.profiles=h2"],
+            "options": { "cwd": "${workspaceFolder}/vidu2" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Vidu 1 (H2 - Port 8080)",
+            "type": "shell",
+            "command": ".\\mvnw.cmd",
+            "args": ["spring-boot:run", "-Dspring-boot.run.profiles=h2"],
+            "options": { "cwd": "${workspaceFolder}/vidu1" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Vidu 3 (SQL Server - Port 8088)",
+            "type": "shell",
+            "command": ".\\mvnw.cmd",
+            "args": ["spring-boot:run"],
+            "options": { "cwd": "${workspaceFolder}/vidu3" },
+            "problemMatcher": []
+        }
+    ]
+}

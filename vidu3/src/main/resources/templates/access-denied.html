@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Không có quyền truy cập</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="panel">
+        <div class="alert error">Bạn không có quyền truy cập chức năng này (403 Access Denied).</div>
+        <a class="btn primary" th:href="@{/}">Về trang chủ</a>
+    </div>
+</main>
+</body>
+</html>

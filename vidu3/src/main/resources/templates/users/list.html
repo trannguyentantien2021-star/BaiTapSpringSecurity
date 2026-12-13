@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Quản lý Người dùng</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="page-title">
+        <div>
+            <h1>Quản lý Người dùng</h1>
+            <p style="color:#64748b; margin:4px 0 0;">
+                Tổng số user: <strong th:text="${totalUsers}">0</strong> |
+                Đã kích hoạt: <strong th:text="${enabledUsers}">0</strong>
+            </p>
+        </div>
+        <a class="btn primary" th:href="@{/users/new}">+ Thêm User</a>
+    </div>
+
+    <div class="alert success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <form class="search" th:action="@{/users}" method="get">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm theo username, email, họ tên...">
+        <button class="btn primary" type="submit">Tìm kiếm</button>
+        <a class="btn secondary" th:href="@{/users}">Đặt lại</a>
+    </form>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Avatar</th>
+                <th>Username</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>Vai trò</th>
+                <th>Trạng thái</th>
+                <th>Số Product</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${userPage.empty}">
+                <td colspan="9" style="text-align:center;">Không có dữ liệu người dùng.</td>
+            </tr>
+            <tr th:each="u : ${userPage.content}">
+                <td th:text="${u.id}">1</td>
+                <td><img th:src="${!#strings.isEmpty(u.images) ? u.images : '/images/avatar-default.svg'}" class="thumb-sm" alt="avatar"></td>
+                <td th:text="${u.username}">user</td>
+                <td th:text="${u.fullName}">Name</td>
+                <td th:text="${u.email}">email</td>
+                <td th:text="${u.roleName}">USER</td>
+                <td>
+                    <span th:if="${u.enabled}" style="color:#166534; font-weight:600;">Hoạt động</span>
+                    <span th:unless="${u.enabled}" style="color:#991b1b; font-weight:600;">Chưa kích hoạt</span>
+                </td>
+                <td>
+                    <a th:href="@{/products(userId=${u.id})}" th:text="${u.productCount + ' sp'}">0 sp</a>
+                </td>
+                <td class="actions">
+                    <a class="btn small secondary" th:href="@{/users/{id}/edit(id=${u.id})}">Sửa</a>
+                    <form th:action="@{/users/{id}/delete(id=${u.id})}" method="post" style="display:inline"
+                          onsubmit="return confirm('Bạn chắc chắn muốn xóa user này?');">
+                        <button class="btn small danger" type="submit">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination" th:if="${userPage.totalPages > 1}">
+        <span th:each="i : ${#numbers.sequence(0, userPage.totalPages - 1)}"
+              th:classappend="${i == userPage.number} ? 'active'">
+            <a th:href="@{/users(keyword=${keyword}, page=${i}, size=${userPage.size})}"
+               th:text="${i + 1}">1</a>
+        </span>
+    </div>
+</main>
+</body>
+</html>

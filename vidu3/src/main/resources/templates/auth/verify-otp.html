@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Xác nhận OTP - UTEShop</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-page">
+<div class="auth-card">
+    <h1>UTEShop</h1>
+    <h2>Xác thực OTP đăng ký</h2>
+
+    <div class="alert success" th:if="${infoMessage}" th:text="${infoMessage}"></div>
+    <div class="alert success" th:if="${devOtpHint}" th:text="${devOtpHint}"></div>
+    <div class="alert error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/verify-otp}" th:object="${otpDto}" method="post">
+        <label>Email</label>
+        <input type="email" th:field="*{email}" required>
+        <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+        <label>Mã OTP (6 chữ số)</label>
+        <input type="text" th:field="*{code}" placeholder="Nhập mã OTP" required autofocus>
+        <div class="field-error" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></div>
+
+        <button class="btn primary full mt" type="submit">Xác nhận OTP</button>
+    </form>
+
+    <form th:action="@{/register/resend-otp}" method="post" style="margin-top: 12px;">
+        <input type="hidden" name="email" th:value="${otpDto.email}">
+        <button class="btn secondary full" type="submit">Gửi lại mã OTP</button>
+    </form>
+
+    <p style="margin-top: 14px;"><a th:href="@{/login}">Quay lại đăng nhập</a></p>
+</div>
+</body>
+</html>
